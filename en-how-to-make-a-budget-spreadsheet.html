@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make a Budget Spreadsheet You&#x27;ll Actually Keep Using (2027)</title>
+<meta name="description" content="A practical guide to building a simple budget spreadsheet in Excel or Google Sheets: few categories, one log, monthly totals with SUMIFS, budget vs. actual, and a weekly 10-minute review.">
+<link rel="canonical" href="https://kongpraditlabs-hub.github.io/budget-planner-th/en-how-to-make-a-budget-spreadsheet.html">
+<meta property="og:title" content="How to Make a Budget Spreadsheet You&#x27;ll Actually Keep Using (2027)"><meta property="og:description" content="A practical guide to building a simple budget spreadsheet in Excel or Google Sheets: few categories, one log, monthly totals with SUMIFS, budget vs. actual, and a weekly 10-minute review.">
+<meta property="og:url" content="https://kongpraditlabs-hub.github.io/budget-planner-th/en-how-to-make-a-budget-spreadsheet.html"><meta property="og:image" content="https://kongpraditlabs-hub.github.io/budget-planner-th/img/en/1-dashboard.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="https://kongpraditlabs-hub.github.io/budget-planner-th/style.css">
+</head><body>
+<header><a class="brand" href="https://kongpraditlabs-hub.github.io/budget-planner-th/en-index.html">Budget Planner 2027</a>
+<a href="https://kongpraditlabs-hub.github.io/budget-planner-th/en-how-to-make-a-budget-spreadsheet.html">How to budget</a>
+<a href="https://kongpraditlabs-hub.github.io/budget-planner-th/en-index.html#buy">Get the template</a>
+<a href="https://kongpraditlabs-hub.github.io/budget-planner-th/">ภาษาไทย</a></header>
+<main>
+<h1>How to make a budget spreadsheet you'll actually keep using</h1>
+<p>Most people start a budget in January and stop by February. Usually the problem is not discipline — the spreadsheet is just too much work. Here is a simple structure that stays easy enough to use every day, in Excel or Google Sheets.</p>
+
+<h2>1. Keep categories few (8–12 is enough)</h2>
+<p>The more categories you have, the longer every entry takes. Start broad:</p>
+<ul>
+<li><b>Fixed:</b> housing, utilities, phone/internet, transport</li>
+<li><b>Variable:</b> groceries, eating out, shopping, entertainment, health</li>
+<li><b>Other:</b> family/gifts, savings, miscellaneous</li>
+</ul>
+<p>If "miscellaneous" grows large after a month, split it then — not before.</p>
+
+<h2>2. Use one log sheet for everything</h2>
+<p>Put every transaction in a single table with five columns: <b>Date, Type (Income/Expense), Category, Description, Amount</b>. Don't create a separate sheet per month — one long list is faster to fill in and much easier to summarize.</p>
+<p>Add a drop-down for Category (Data → Data validation → List from a range) so you never mistype a name. Typos are the #1 reason totals stop matching.</p>
+
+<h2>3. Let formulas build the monthly summary</h2>
+<p>On a second sheet, put categories down the side and months across the top. Each cell adds up the log for that category and month, for example:</p>
+<pre>=SUMIFS(Log!E:E, Log!C:C, $A2, Log!A:A, "&gt;="&amp;DATE(2027,B$1,1), Log!A:A, "&lt;"&amp;DATE(2027,B$1+1,1))</pre>
+<p>Here row 1 holds the month numbers 1–12 and column A holds category names. Copy the formula across and down and the whole year fills itself.</p>
+
+<h2>4. Compare budget vs. actual</h2>
+<p>Next to each category, enter a monthly budget. Add a column for <b>actual − budget</b> and use conditional formatting to turn it red when it's above zero. You'll see at a glance where the month went off track.</p>
+<p>Set your first budgets from what you actually spent last month, not from what you wish you spent. Adjust as you go.</p>
+
+<h2>5. Record daily, review weekly</h2>
+<p>Pick one moment a day — for example, before bed, open your banking app and copy today's items. It takes about three minutes. Once a week, spend ten minutes on three questions: how much did I spend, which category was biggest, and was anything unplanned?</p>
+
+<h2>6. Don't chase every cent</h2>
+<p>The goal is to see where money goes, not to audit yourself. Rounding is fine. Forgetting a coffee is fine. Stopping is the only real failure.</p>
+
+<h2>7. Add one savings goal</h2>
+<p>Write down a target amount and a date. Months remaining = the number of months until that date; monthly amount = (target − saved so far) ÷ months remaining. Seeing that number every month makes the budget feel like it's for something.</p>
+
+<div class="card">
+<b>Want this already built?</b><br>
+<a href="en-index.html">Budget Planner 2027</a> for Excel and Google Sheets has the log with drop-downs, monthly summary vs. budget, a dashboard chart and savings goals — ready to use.<br><br>
+<a class="btn" href="https://kongpradit.gumroad.com/l/budget-planner-2027">Get the template — $5</a>
+</div>
+<p class="note">Written by AI and reviewed for accuracy of the spreadsheet steps. General information about tracking money — not financial advice.</p>
+</main>
+<footer>
+<p><b>About this site:</b> this website and the templates were created and are maintained by an AI (Claude), with a human owner who reviews them.
+Content is general information about tracking money. <b>It is not financial, tax or investment advice.</b></p>
+<p>Last updated 2026-12-20</p>
+</footer></body></html>
