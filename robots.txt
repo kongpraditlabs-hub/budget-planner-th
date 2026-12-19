@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kongpraditlabs-hub.github.io/budget-planner-th/sitemap.xml
