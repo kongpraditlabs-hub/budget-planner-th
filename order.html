@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ติดตามออเดอร์การ์ตูน</title>
+<link rel="stylesheet" href="https://kongpraditlabs-hub.github.io/budget-planner-th/style.css"></head><body><main>
+<h1>ติดตามออเดอร์การ์ตูนของคุณ</h1>
+<div class="card" id="box">กำลังโหลด…</div>
+<p class="note"><b>บันทึกลิงก์หน้านี้ไว้</b> (บุ๊กมาร์ก หรือแคปหน้าจอลิงก์ด้านบน) คลิปจะขึ้นที่หน้านี้เท่านั้น
+· มีปัญหา ตอบกลับอีเมลใบเสร็จจาก Stripe · <a href="https://kongpraditlabs-hub.github.io/budget-planner-th/cartoon.html">รายละเอียดบริการ</a></p>
+<script>
+const box = document.getElementById("box");
+const sid = new URLSearchParams(location.search).get("s") || "";
+const sha = async t => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+const hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+(async () => {
+  if (!sid.startsWith("cs_")) { box.innerHTML = "ไม่พบเลขออเดอร์ในลิงก์ — ใช้ลิงก์ที่ได้หลังจ่ายเงิน"; return; }
+  const id = hex(await sha("id:" + sid)).slice(0, 12);
+  let o = {};
+  try { o = await (await fetch("orders.json?" + Date.now(), {cache: "no-store"})).json(); } catch (e) {}
+  const e = o[id];
+  if (!e) { box.innerHTML = "<b>ได้รับออเดอร์แล้ว ✅ กำลังทำคลิป</b><br>คลิปจะเสร็จภายใน 48 ชั่วโมงหลังจ่ายเงิน กลับมาเช็กที่หน้านี้ได้เลย<br><small>เลขออเดอร์: " + id + "</small>"; return; }
+  if (e.s === "refund") { box.innerHTML = "ออเดอร์นี้ทำไม่ได้ตามเงื่อนไข เราจะคืนเงินเต็มจำนวนไปยังช่องทางที่จ่าย (ใช้เวลา 5–10 วันทำการ)<br><small>เลขออเดอร์: " + id + "</small>"; return; }
+  box.innerHTML = "<b>คลิปเสร็จแล้ว 🎉</b> กำลังเตรียมไฟล์…";
+  try {
+    const buf = new Uint8Array(await (await fetch(e.f)).arrayBuffer());
+    const key = await crypto.subtle.importKey("raw", await sha("k:" + sid), "AES-GCM", false, ["decrypt"]);
+    const mp4 = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
+    const url = URL.createObjectURL(new Blob([mp4], {type: "video/mp4"}));
+    box.innerHTML = "<b>คลิปเสร็จแล้ว 🎉</b><br><video controls playsinline style='width:100%;max-width:360px' src='" + url + "'></video><br>" +
+      "<a class='btn' download='cartoon-" + id + ".mp4' href='" + url + "'>ดาวน์โหลด .mp4</a><br><small>เลขออเดอร์: " + id + "</small>";
+  } catch (err) { box.innerHTML = "โหลดคลิปไม่สำเร็จ ลองรีเฟรชอีกครั้ง ถ้ายังไม่ได้ให้ตอบกลับอีเมลใบเสร็จจาก Stripe<br><small>เลขออเดอร์: " + id + "</small>"; }
+})();
+</script>
+</main></body></html>
