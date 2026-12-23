@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>มีคนส่งการ์ดอวยพรปีใหม่ 2570 ให้คุณ 🎆</title>
+<meta name="description" content="เปิดดูการ์ดอวยพรปีใหม่ที่ส่งถึงคุณ — ทำการ์ดใส่ชื่อส่งต่อได้ฟรี">
+<meta property="og:title" content="มีคนส่งการ์ดอวยพรปีใหม่ 2570 ให้คุณ 🎆">
+<meta property="og:description" content="แตะเพื่อเปิดดู — ทำการ์ดใส่ชื่อส่งต่อให้คนที่คุณรักได้ฟรี">
+<meta property="og:image" content="https://kongpraditlabs-hub.github.io/budget-planner-th/ny/og.jpg">
+<meta property="og:type" content="website"><meta property="og:locale" content="th_TH">
+<style>
+@font-face{font-family:Kanit;font-weight:800;src:url(kanit-thai-800-normal.woff2) format('woff2')}
+@font-face{font-family:Kanit;font-weight:800;src:url(kanit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+html,body{margin:0;background:#120a3a;color:#fff;font-family:sans-serif;text-align:center}
+canvas{display:block;margin:0 auto;height:min(78vh,150vw);aspect-ratio:9/16;max-width:100vw}
+.bar{padding:10px 12px 18px}
+.b{display:block;max-width:420px;margin:8px auto;padding:13px;border-radius:12px;font-size:18px;font-weight:bold;text-decoration:none}
+.b1{background:#ffd23f;color:#120a3a}.b2{background:#fff;color:#120a3a}
+small{opacity:.7;font-size:12px}
+</style></head><body>
+<canvas id="pv" width="1080" height="1920" aria-label="การ์ดอวยพรปีใหม่"></canvas>
+<div class="bar">
+<a class="b b1" id="mk" href="../newyear.html#free">✨ ทำการ์ดใส่ชื่อส่งต่อ (ฟรี)</a>
+<a class="b b2" id="buy" href="../newyear.html">🎤 อยากได้เป็นคลิปมีเสียงเรียกชื่อ ฿49</a>
+<small>การ์ดนี้สร้างอัตโนมัติ ดูแลโดย AI (Claude) · ชื่อในการ์ดมาจากผู้ส่ง ไม่ถูกเก็บบนเซิร์ฟเวอร์</small>
+</div>
+<script src="greet.js"></script>
+<script>
+(function(){
+  var o = {to:'คุณ', from:'', wish:0};
+  try {
+    var d = new URLSearchParams(location.search).get('d') || '';
+    d = d.replace(/-/g,'+').replace(/_/g,'/'); while (d.length % 4) d += '=';
+    var p = decodeURIComponent(escape(atob(d))).split('|');
+    o = {wish: Math.max(0, Math.min(Greet.WISHES.length - 1, parseInt(p[0],10) || 0)),
+         to: (p[1] || 'คุณ').slice(0,20), from: (p[2] || '').slice(0,20)};
+  } catch (e) {}
+  document.getElementById('buy').href = '../newyear.html?to=' + encodeURIComponent(o.to) + '&from=' + encodeURIComponent(o.from) + '&w=' + o.wish;
+  var g = document.getElementById('pv').getContext('2d'), t0 = performance.now();
+  function frame(now){ var t = ((now - t0) / 1000) % Greet.DUR; Greet.draw(g, t, o); requestAnimationFrame(frame); }
+  document.fonts.load('800 40px Kanit', 'สวัสดี').finally(function(){ requestAnimationFrame(frame); });
+})();
+</script>
+</body></html>

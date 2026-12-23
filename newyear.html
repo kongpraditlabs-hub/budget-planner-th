@@ -42,6 +42,13 @@
 <p class="note">จ่ายด้วยพร้อมเพย์ (สแกน QR) หรือบัตร ผ่าน Stripe</p>
 <button class="btn" type="submit">สั่งคลิปนี้ ฿49</button>
 <p class="note" id="err" style="color:#c00"></p>
+<div id="free" style="margin-top:18px;padding:12px;border:2px dashed #bbb;border-radius:12px">
+<b>หรือส่งเป็นลิงก์การ์ด (ฟรี ไม่มีเสียง)</b>
+<p class="note">ได้ลิงก์การ์ดแบบเคลื่อนไหวตามชื่อด้านบน ส่งทาง LINE ได้เลย</p>
+<button class="btn" type="button" id="share" style="background:#06c755;color:#fff">ส่งทาง LINE (ฟรี)</button>
+<button class="btn" type="button" id="copy" style="font-size:16px">คัดลอกลิงก์</button>
+<p class="note" id="msg"></p>
+</div>
 </form>
 </div>
 <h2>ได้อะไรบ้าง</h2>
@@ -69,6 +76,19 @@
   function frame(now){ var t = ((now - t0) / 1000) % Greet.DUR; Greet.draw(g, t, {to: v('to'), from: v('from'), wish: +sel.value, watermark: true}); requestAnimationFrame(frame); }
   document.fonts.load('800 40px Kanit', 'สวัสดี').finally(function(){ requestAnimationFrame(frame); });
   ['to','from','wish'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ t0 = performance.now() - 2400; }); });
+  var q = new URLSearchParams(location.search);
+  if (q.get('to')) { document.getElementById('to').value = q.get('to').slice(0,20); document.getElementById('from').value = (q.get('from')||'').slice(0,20); sel.value = String(Math.min(Greet.WISHES.length-1, parseInt(q.get('w'),10)||0)); }
+  function enc(raw){ return btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function cardUrl(){ return 'https://kongpraditlabs-hub.github.io/budget-planner-th/ny/c.html?d=' + enc(sel.value + '|' + (v('to') || 'คุณ') + '|' + v('from')); }
+  document.getElementById('share').onclick = function(){
+    var u = cardUrl(), txt = 'สวัสดีปีใหม่ 2570 🎆 เปิดดูการ์ดที่ทำให้นะ ' + u;
+    if (navigator.share) { navigator.share({title:'การ์ดอวยพรปีใหม่', text:'สวัสดีปีใหม่ 2570 🎆 เปิดดูการ์ดที่ทำให้นะ', url:u}).catch(function(){}); }
+    else { window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank'); }
+  };
+  document.getElementById('copy').onclick = function(){
+    var u = cardUrl(), m = document.getElementById('msg');
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ m.textContent = 'คัดลอกแล้ว: ' + u; }, function(){ m.textContent = u; });
+  };
   window.go = function(){
     var to = v('to'), err = document.getElementById('err');
     if (!to) { err.textContent = 'กรุณาใส่ชื่อผู้รับ'; return false; }
