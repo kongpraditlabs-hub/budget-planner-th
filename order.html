@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>ติดตามออเดอร์การ์ตูน</title>
+<meta name="robots" content="noindex,nofollow"><title>ติดตามออเดอร์ของคุณ</title>
 <link rel="stylesheet" href="https://kongpraditlabs-hub.github.io/budget-planner-th/style.css"></head><body><main>
-<h1>ติดตามออเดอร์การ์ตูนของคุณ</h1>
+<h1>ติดตามออเดอร์ของคุณ</h1>
 <div class="card" id="box">กำลังโหลด…</div>
 <p class="note"><b>บันทึกลิงก์หน้านี้ไว้</b> (บุ๊กมาร์ก หรือแคปหน้าจอลิงก์ด้านบน) คลิปจะขึ้นที่หน้านี้เท่านั้น
 · มีปัญหา ตอบกลับอีเมลใบเสร็จจาก Stripe · <a href="https://kongpraditlabs-hub.github.io/budget-planner-th/cartoon.html">รายละเอียดบริการ</a></p>
@@ -26,7 +26,7 @@ const hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
     const mp4 = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
     const url = URL.createObjectURL(new Blob([mp4], {type: "video/mp4"}));
     box.innerHTML = "<b>คลิปเสร็จแล้ว 🎉</b><br><video controls playsinline style='width:100%;max-width:360px' src='" + url + "'></video><br>" +
-      "<a class='btn' download='cartoon-" + id + ".mp4' href='" + url + "'>ดาวน์โหลด .mp4</a><br><small>เลขออเดอร์: " + id + "</small>";
+      "<a class='btn' download='clip-" + id + ".mp4' href='" + url + "'>ดาวน์โหลด .mp4</a><br><small>เลขออเดอร์: " + id + "</small>";
   } catch (err) { box.innerHTML = "โหลดคลิปไม่สำเร็จ ลองรีเฟรชอีกครั้ง ถ้ายังไม่ได้ให้ตอบกลับอีเมลใบเสร็จจาก Stripe<br><small>เลขออเดอร์: " + id + "</small>"; }
 })();
 </script>
