@@ -21,12 +21,18 @@ const hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
   if (e.s === "refund") { box.innerHTML = "ออเดอร์นี้ทำไม่ได้ตามเงื่อนไข เราจะคืนเงินเต็มจำนวนไปยังช่องทางที่จ่าย (ใช้เวลา 5–10 วันทำการ)<br><small>เลขออเดอร์: " + id + "</small>"; return; }
   box.innerHTML = "<b>คลิปเสร็จแล้ว 🎉</b> กำลังเตรียมไฟล์…";
   try {
-    const buf = new Uint8Array(await (await fetch(e.f)).arrayBuffer());
     const key = await crypto.subtle.importKey("raw", await sha("k:" + sid), "AES-GCM", false, ["decrypt"]);
-    const mp4 = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
-    const url = URL.createObjectURL(new Blob([mp4], {type: "video/mp4"}));
-    box.innerHTML = "<b>คลิปเสร็จแล้ว 🎉</b><br><video controls playsinline style='width:100%;max-width:360px' src='" + url + "'></video><br>" +
-      "<a class='btn' download='clip-" + id + ".mp4' href='" + url + "'>ดาวน์โหลด .mp4</a><br><small>เลขออเดอร์: " + id + "</small>";
+    const fs = Array.isArray(e.f) ? e.f : [e.f];
+    let h = "<b>คลิปเสร็จแล้ว 🎉</b>" + (fs.length > 1 ? " (" + fs.length + " คลิป)" : "") + "<br>";
+    for (let n = 0; n < fs.length; n++) {
+      const buf = new Uint8Array(await (await fetch(fs[n])).arrayBuffer());
+      const mp4 = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
+      const url = URL.createObjectURL(new Blob([mp4], {type: "video/mp4"}));
+      const nm = "clip-" + id + (fs.length > 1 ? "-" + (n + 1) : "") + ".mp4";
+      h += (fs.length > 1 ? "<p><b>คลิปที่ " + (n + 1) + "</b></p>" : "") + "<video controls playsinline style='width:100%;max-width:360px' src='" + url + "'></video><br>" +
+        "<a class='btn' download='" + nm + "' href='" + url + "'>ดาวน์โหลด" + (fs.length > 1 ? "คลิปที่ " + (n + 1) : "") + " .mp4</a><br>";
+    }
+    box.innerHTML = h + "<small>เลขออเดอร์: " + id + "</small>";
   } catch (err) { box.innerHTML = "โหลดคลิปไม่สำเร็จ ลองรีเฟรชอีกครั้ง ถ้ายังไม่ได้ให้ตอบกลับอีเมลใบเสร็จจาก Stripe<br><small>เลขออเดอร์: " + id + "</small>"; }
 })();
 </script>

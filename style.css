@@ -18,3 +18,4 @@ table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left}
 td.num,th.num{text-align:right}
 footer{padding:30px 18px;font-size:.88rem;color:#6b7280;border-top:1px solid #e5e7eb;margin-top:40px}
+.nyban{display:block;margin:14px 0 4px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#0b1d4d,#1e3a8a);color:#fde68a!important;text-decoration:none;border:1px solid #d4af37}.nyban b{font-size:1.08rem}.nyban span{display:block;color:#e5e7eb;font-size:.95rem;margin-top:4px}.nyban:hover{filter:brightness(1.15)}

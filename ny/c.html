@@ -8,6 +8,8 @@
 <meta property="og:image" content="https://kongpraditlabs-hub.github.io/budget-planner-th/ny/og.jpg">
 <meta property="og:type" content="website"><meta property="og:locale" content="th_TH">
 <style>
+@font-face{font-family:Kanit;font-weight:300;src:url(kanit-thai-300-normal.woff2) format('woff2')}
+@font-face{font-family:Kanit;font-weight:300;src:url(kanit-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:Kanit;font-weight:800;src:url(kanit-thai-800-normal.woff2) format('woff2')}
 @font-face{font-family:Kanit;font-weight:800;src:url(kanit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 html,body{margin:0;background:#120a3a;color:#fff;font-family:sans-serif;text-align:center}
@@ -37,7 +39,7 @@ small{opacity:.7;font-size:12px}
   document.getElementById('buy').href = '../newyear.html?to=' + encodeURIComponent(o.to) + '&from=' + encodeURIComponent(o.from) + '&w=' + o.wish;
   var g = document.getElementById('pv').getContext('2d'), t0 = performance.now();
   function frame(now){ var t = ((now - t0) / 1000) % Greet.DUR; Greet.draw(g, t, o); requestAnimationFrame(frame); }
-  document.fonts.load('800 40px Kanit', 'สวัสดี').finally(function(){ requestAnimationFrame(frame); });
+  Promise.all([document.fonts.load('800 40px Kanit', 'สวัสดี'),document.fonts.load('300 40px Kanit', 'สวัสดี')]).finally(function(){ requestAnimationFrame(frame); });
 })();
 </script>
 </body></html>

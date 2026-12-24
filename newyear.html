@@ -17,6 +17,8 @@
 <a href="https://kongpraditlabs-hub.github.io/budget-planner-th/cartoon.html">สั่งการ์ตูนจากเรื่องของคุณ</a></header>
 <main>
 <style>
+@font-face{font-family:Kanit;font-weight:300;src:url(https://kongpraditlabs-hub.github.io/budget-planner-th/ny/kanit-thai-300-normal.woff2) format('woff2')}
+@font-face{font-family:Kanit;font-weight:300;src:url(https://kongpraditlabs-hub.github.io/budget-planner-th/ny/kanit-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 @font-face{font-family:Kanit;font-weight:800;src:url(https://kongpraditlabs-hub.github.io/budget-planner-th/ny/kanit-thai-800-normal.woff2) format('woff2')}
 @font-face{font-family:Kanit;font-weight:800;src:url(https://kongpraditlabs-hub.github.io/budget-planner-th/ny/kanit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 .ny{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -42,6 +44,11 @@
 <p class="note">จ่ายด้วยพร้อมเพย์ (สแกน QR) หรือบัตร ผ่าน Stripe</p>
 <button class="btn" type="submit">สั่งคลิปนี้ ฿49</button>
 <p class="note" id="err" style="color:#c00"></p>
+<div id="pack" style="margin-top:14px;padding:12px;border:2px solid #f0b400;border-radius:12px;background:#fff8e1">
+<b>ส่งหลายคน? แพ็ก 5 ชื่อ ฿149</b> <span class="note">(ตกคลิปละ ~30 บาท)</span>
+<p class="note">ได้ 5 คลิป คนละชื่อ ใช้คำอวยพรและชื่อผู้ส่งตามที่เลือกด้านบน — ใส่ชื่อผู้รับ 5 ชื่อในหน้าจ่ายเงิน</p>
+<button class="btn" type="button" id="buy5">สั่งแพ็ก 5 ชื่อ ฿149</button>
+</div>
 <div id="free" style="margin-top:18px;padding:12px;border:2px dashed #bbb;border-radius:12px">
 <b>หรือส่งเป็นลิงก์การ์ด (ฟรี ไม่มีเสียง)</b>
 <p class="note">ได้ลิงก์การ์ดแบบเคลื่อนไหวตามชื่อด้านบน ส่งทาง LINE ได้เลย</p>
@@ -68,13 +75,13 @@
 <script src="https://kongpraditlabs-hub.github.io/budget-planner-th/ny/greet.js"></script>
 <script>
 (function(){
-  var NYLINK = "https://buy.stripe.com/cNifZja8jdaEc8F8o7cfK02";
+  var NYLINK = "https://buy.stripe.com/cNifZja8jdaEc8F8o7cfK02", NYPACK = "https://buy.stripe.com/9B6eVfcgr0nSb4BgUDcfK03";
   var sel = document.getElementById('wish');
   Greet.WISHES.forEach(function(w,i){ var o=document.createElement('option'); o.value=i; o.textContent=w.replace('|',' '); sel.appendChild(o); });
   var c = document.getElementById('pv'), g = c.getContext('2d'), t0 = performance.now();
   function v(id){ return document.getElementById(id).value.replace(/\|/g,'').trim(); }
   function frame(now){ var t = ((now - t0) / 1000) % Greet.DUR; Greet.draw(g, t, {to: v('to'), from: v('from'), wish: +sel.value, watermark: true}); requestAnimationFrame(frame); }
-  document.fonts.load('800 40px Kanit', 'สวัสดี').finally(function(){ requestAnimationFrame(frame); });
+  Promise.all([document.fonts.load('800 40px Kanit', 'สวัสดี'),document.fonts.load('300 40px Kanit', 'สวัสดี')]).finally(function(){ requestAnimationFrame(frame); });
   ['to','from','wish'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ t0 = performance.now() - 2400; }); });
   var q = new URLSearchParams(location.search);
   if (q.get('to')) { document.getElementById('to').value = q.get('to').slice(0,20); document.getElementById('from').value = (q.get('from')||'').slice(0,20); sel.value = String(Math.min(Greet.WISHES.length-1, parseInt(q.get('w'),10)||0)); }
@@ -88,6 +95,9 @@
   document.getElementById('copy').onclick = function(){
     var u = cardUrl(), m = document.getElementById('msg');
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ m.textContent = 'คัดลอกแล้ว: ' + u; }, function(){ m.textContent = u; });
+  };
+  document.getElementById('buy5').onclick = function(){
+    location.href = NYPACK + '?client_reference_id=' + enc(sel.value + '||' + v('from'));
   };
   window.go = function(){
     var to = v('to'), err = document.getElementById('err');
@@ -104,5 +114,5 @@
 <footer>
 <p><b>เกี่ยวกับเว็บนี้:</b> เว็บไซต์และเทมเพลตนี้สร้างและดูแลโดย AI (Claude) โดยมีมนุษย์เป็นผู้ตรวจและรับผิดชอบ
 เนื้อหาเป็นข้อมูลทั่วไปเพื่อช่วยจดบันทึกเท่านั้น <b>ไม่ใช่คำแนะนำทางการเงิน ภาษี หรือการลงทุน</b></p>
-<p>อัปเดตล่าสุด 2026-12-23</p>
+<p>อัปเดตล่าสุด 2026-12-24</p>
 </footer></body></html>
